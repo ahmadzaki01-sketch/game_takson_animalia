@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Taksonomi Animalia</title>
+</head>
+<body>
+  <h1>Game Taksonomi Animalia</h1>
+  <p>File ini adalah versi final siap upload ke <strong>GitHub Pages</strong>.</p>
+  <p>Silakan ganti teks <code>PASTE_URL_WEB_APP_DI_SINI</code> di bagian JavaScript dengan URL Web App dari Google Apps Script Anda.</p>
+  <script>
+    // Contoh pengiriman data ke Google Sheet
+    function sendToSheet(nama, kelas, skor) {
+      fetch("https://script.google.com/macros/s/AKfycbwQB2WzKWe2HvzBJjfN_TwQe3eh1NdzWjGLGDlp8nHEz56miurSq7KLeg3xpRiBk673/exec", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({name: nama, class: kelas, score: skor})
+      })
+      .then(r => r.json())
+      .then(d => console.log("Tersimpan di Google Sheet:", d))
+      .catch(err => console.error("Error:", err));
+    }
+  </script>
+</body>
+</html>
